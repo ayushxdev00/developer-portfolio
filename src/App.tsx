@@ -1,55 +1,34 @@
-import { ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, Menu, Sparkles, Terminal, X } from 'lucide-react'
 import { useState } from 'react'
+import { ArrowDown, ArrowUpRight, Braces, Check, Command, Github, Layers3, Menu, Monitor, Sparkles, Terminal, X } from 'lucide-react'
 
 const projects = [
-  { n: '01', title: 'Pocketwise', type: 'FULL-STACK · FINTECH', desc: 'A personal finance dashboard to track spending, set budgets, and turn everyday transactions into clearer decisions.', tags: ['React', 'TypeScript', 'Supabase'], color: 'mint', link: 'https://github.com/ayushxdev00/smart-expense-tracker' },
-  { n: '02', title: 'Developer Portfolio', type: 'FRONTEND · PERSONAL BRAND', desc: 'A digital home for selected work, experiments, and the ideas behind how I build.', tags: ['React', 'Vite', 'CSS'], color: 'violet', link: 'https://github.com/ayushxdev00/developer-portfolio' },
-  { n: '03', title: 'More in the making', type: 'EXPERIMENTS · OPEN SOURCE', desc: 'A growing collection of practical builds across AI, software engineering, and the web.', tags: ['AI / ML', 'Problem solving', 'Build in public'], color: 'orange', link: 'https://github.com/ayushxdev00' },
+ { id:'01', name:'Pocketwise', kind:'FULL-STACK · FINTECH', desc:'A personal finance workspace for tracking transactions, setting budgets, and turning everyday spending into clearer decisions.', thinking:'Brings transactions, budgets, and insights into one focused workflow instead of treating expense tracking as another chore.', scope:'Dashboard · Transactions · Budgets · Insights · Settings', stack:['React','TypeScript','Supabase','PostgreSQL','Recharts'], state:'IN DEVELOPMENT', link:'https://github.com/ayushxdev00/smart-expense-tracker', symbol:'P.' },
+ { id:'02', name:'Developer Portfolio', kind:'FRONT-END · PERSONAL BRAND', desc:'A living record of projects, experiments, and the thinking behind how I build.', thinking:'A portfolio should show the work and decisions behind it, not just display a grid of technology logos.', scope:'Responsive interface · Interactive terminal · Project case studies', stack:['React','TypeScript','Vite','CSS'], state:'SOURCE AVAILABLE', link:'https://github.com/ayushxdev00/developer-portfolio', symbol:'{ }' }
 ]
-const skills = ['JavaScript', 'TypeScript', 'React', 'HTML & CSS', 'Node.js', 'Python', 'Git & GitHub', 'SQL', 'Problem Solving', 'AI / ML fundamentals']
-function App() {
-  const [menuOpen, setMenuOpen] = useState(false)
-  const close = () => setMenuOpen(false)
-  return <div className="site-shell">
-    <div className="grain" />
-    <header className="topbar wrap">
-      <a className="brand" href="#home" onClick={close}><span className="brand-mark">a.</span><span>AYUSH<span className="muted"> / DEV</span></span></a>
-      <button className="menu-toggle" aria-label="Toggle navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
-      <nav className={menuOpen ? 'nav open' : 'nav'}>
-        {['About', 'Work', 'Skills', 'Contact'].map(x => <a key={x} href={'#'+x.toLowerCase()} onClick={close}>{x}</a>)}
-        <a className="nav-cta" href="mailto:hello@ayush.dev">Let's talk <ArrowUpRight size={15}/></a>
-      </nav>
-    </header>
-    <main>
-      <section className="hero wrap" id="home">
-        <div className="hero-copy">
-          <div className="eyebrow"><span className="status-dot"/> AVAILABLE FOR LEARNING & COLLABORATION</div>
-          <h1>Building things<br/>for the <span className="serif-accent">curious.</span></h1>
-          <p className="hero-intro">Hey, I'm Ayush — a developer in progress, turning ideas into useful, thoughtful digital experiences.</p>
-          <div className="hero-actions"><a className="button button-primary" href="#work">Explore my work <ArrowUpRight size={17}/></a><a className="text-link" href="#about">A little about me <ArrowDownRight size={16}/></a></div>
-          <div className="hero-meta"><span><span className="meta-line"/> BASED IN INDIA</span><span>CODE · CURIOSITY · CONSISTENCY</span></div>
-        </div>
-        <div className="hero-art" aria-label="Abstract developer illustration">
-          <div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="orbit orbit-three"/>
-          <div className="art-core"><Terminal size={54} strokeWidth={1.2}/><span>hello_world<span className="blink">_</span></span></div>
-          <div className="float-card card-top"><span className="tiny-label">CURRENT FOCUS</span><strong>Full-stack + AI</strong></div>
-          <div className="float-card card-bottom"><span className="spark"><Sparkles size={16}/></span><span>Always building<br/><b>what's next.</b></span></div>
-          <span className="art-cross cross-a">✳</span><span className="art-cross cross-b">✳</span>
-        </div>
-        <a className="scroll-cue" href="#about">SCROLL TO EXPLORE <span>↓</span></a>
-      </section>
-      <section className="section wrap about-section" id="about">
-        <div className="section-kicker">01 / THE PERSON</div>
-        <div className="about-grid"><h2>Curious mind.<br/><span className="serif-accent">Builder's mindset.</span></h2><div className="about-copy"><p>I'm a Computer Science student who enjoys understanding how things work — and then making something with that knowledge.</p><p>I'm exploring the intersection of full-stack development, AI/ML, and core software engineering. I believe the best way to learn is to build, break, improve, and repeat.</p><div className="about-note"><span>✳</span> One meaningful project at a time.</div></div></div>
-      </section>
-      <section className="section work-section" id="work"><div className="wrap">
-        <div className="section-heading"><div><div className="section-kicker">02 / SELECTED BUILDS</div><h2>Things I've <span className="serif-accent">made.</span></h2></div><span className="heading-aside">A work in progress —<br/>by design.</span></div>
-        <div className="project-list">{projects.map(p => <a className="project-row" href={p.link} target="_blank" rel="noreferrer" key={p.n}><div className="project-number">{p.n}</div><div className={'project-art '+p.color}><span>{p.n === '01' ? '◒' : p.n === '02' ? '⌘' : '✳'}</span></div><div className="project-info"><div className="project-type">{p.type}</div><h3>{p.title}</h3><p>{p.desc}</p><div className="tags">{p.tags.map(t => <span key={t}>{t}</span>)}</div></div><div className="project-arrow"><ArrowUpRight/></div></a>)}</div>
-      </div></section>
-      <section className="section wrap skills-section" id="skills"><div className="section-kicker">03 / THE TOOLKIT</div><div className="skills-grid"><h2>Tools I use<br/>to <span className="serif-accent">make things.</span></h2><div className="skill-content"><p className="skill-lead">A growing toolkit. I care more about understanding the fundamentals than collecting logos.</p><div className="skill-cloud">{skills.map(s => <span key={s}>{s}<i>↗</i></span>)}</div></div></div></section>
-      <section className="contact-section" id="contact"><div className="wrap contact-inner"><div className="section-kicker">04 / YOUR TURN</div><p className="contact-overline">HAVE AN IDEA, OPPORTUNITY, OR JUST WANT TO SAY HI?</p><h2>Let's make<br/><span className="serif-accent">something matter.</span></h2><a className="contact-button" href="mailto:hello@ayush.dev">Get in touch <ArrowUpRight/></a><div className="socials"><a href="https://github.com/ayushxdev00" target="_blank" rel="noreferrer"><Github/> GitHub</a><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer"><Linkedin/> LinkedIn</a><a href="mailto:hello@ayush.dev"><Mail/> Email</a></div></div></section>
-    </main>
-    <footer className="footer wrap"><a className="brand" href="#home"><span className="brand-mark">a.</span><span>AYUSH<span className="muted"> / DEV</span></span></a><span>DESIGNED & BUILT WITH CURIOSITY © 2026</span><a href="#home">BACK TO TOP ↑</a></footer>
-  </div>
+const groups = [
+ {name:'FRONT END',icon:Monitor,items:['React','TypeScript','JavaScript','HTML','CSS']},
+ {name:'BACK END & DATA',icon:Layers3,items:['Node.js','REST APIs','SQL','PostgreSQL','Supabase']},
+ {name:'LANGUAGES & CORE',icon:Braces,items:['Python','JavaScript','Data Structures','OOP','Problem Solving']},
+ {name:'TOOLS & EXPLORATION',icon:Terminal,items:['Git','GitHub','Vite','AI / ML fundamentals','Linux']}
+]
+const commands:Record<string,string>={whoami:'A CSE student. A curious builder. Learning by making.',stack:'React · TypeScript · JavaScript · Python · SQL · Git',focus:'Full-stack engineering, core CS, and applied AI / ML.',motto:'Build → Learn → Improve → Repeat.'}
+function App(){
+ const [active,setActive]=useState('01')
+ const [command,setCommand]=useState('whoami')
+ const [menu,setMenu]=useState(false)
+ return <div className="portfolio">
+  <div className="noise"/>
+  <header className="header container"><a className="wordmark" href="#top" onClick={()=>setMenu(false)}><b>a<span>.</span></b> AYUSH<span className="muted">.DEV</span></a><button className="mobile-menu" aria-label="Toggle navigation" onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button><nav className={menu?'navigation open':'navigation'}>{[['Work','#work'],['About','#about'],['Stack','#stack'],['Journey','#journey']].map(([n,h])=><a key={n} href={h} onClick={()=>setMenu(false)}>{n}</a>)}<a className="nav-cta" href="https://github.com/ayushxdev00" target="_blank" rel="noreferrer">Let's connect <ArrowUpRight size={14}/></a></nav></header>
+  <main id="top">
+   <section className="hero container"><div className="hero-top"><span><i className="live-dot"/> OPEN TO LEARNING & COLLABORATION</span><span>INDIA · IST</span></div><div className="hero-grid"><div><p className="eyebrow">// HELLO, WORLD — I'M AYUSH</p><h1>I turn curiosity<br/>into <em>working code.</em></h1><p className="intro">Computer Science student. Developer in progress. I build practical things for the web while exploring the deeper ideas behind software.</p><div className="hero-actions"><a className="primary-btn" href="#work">Explore selected work <ArrowUpRight size={16}/></a><a className="secondary-btn" href="https://github.com/ayushxdev00" target="_blank" rel="noreferrer"><Github size={16}/> GitHub profile</a></div></div>
+    <div className="terminal"><div className="terminal-head"><span className="dots">● ● ●</span><span>ayush@dev-machine ~</span><Command size={13}/></div><div className="terminal-body"><p><b>const</b> developer = {'{'}</p><p className="indent"><i>name</i>: <strong>'Ayush'</strong>,</p><p className="indent"><i>role</i>: <strong>'CSE Student'</strong>,</p><p className="indent"><i>mindset</i>: <strong>'Always learning'</strong></p><p>{'}'};</p><hr/><p className="prompt">➜ ayush@portfolio:~$ <span>{command}</span><i className="cursor"/></p><p className="output">{commands[command]}</p><div className="command-list">{Object.keys(commands).map(c=><button className={command===c?'chosen':''} onClick={()=>setCommand(c)} key={c}>{c}</button>)}</div></div><div className="terminal-foot"><span>● SYSTEM ONLINE</span><span>BUILD 2026.12</span></div></div></div><div className="hero-bottom"><span>SCROLL TO EXPLORE</span><ArrowDown size={14}/><span className="right">ENGINEERING × CURIOSITY × CONSISTENCY</span></div></section>
+   <div className="ticker"><div>BUILD WITH INTENT　✳　STAY CURIOUS　✳　LEARN BY DOING　✳　SHIP, THEN ITERATE　✳　BUILD WITH INTENT　✳　STAY CURIOUS　✳　LEARN BY DOING　✳　SHIP, THEN ITERATE　✳</div></div>
+   <section className="section container" id="work"><div className="section-title"><div><p className="eyebrow">01 — SELECTED WORK</p><h2>Less talking.<br/><em>More making.</em></h2></div><p>A couple of things I've been<br/>putting thought and code into.</p></div><div className="work-grid"><div className="project-tabs">{projects.map(p=><button key={p.id} className={active===p.id?'tab active':'tab'} onClick={()=>setActive(p.id)}><small>{p.id}</small>{p.name}<ArrowUpRight size={14}/></button>)}<p className="tab-note"><Sparkles size={14}/> More experiments coming as I build.</p></div>{projects.filter(p=>p.id===active).map(p=><article className="project-card" key={p.id}><div className="project-art"><span>{p.symbol}</span><small>CASE STUDY / {p.id}</small></div><div className="project-content"><div className="project-meta"><span>{p.kind}</span><span>● {p.state}</span></div><h3>{p.name}</h3><p className="project-desc">{p.desc}</p><div className="case-line"><small>THE THINKING</small><p>{p.thinking}</p></div><div className="case-line"><small>WHAT'S BUILT</small><p>{p.scope}</p></div><div className="tags">{p.stack.map(s=><span key={s}>{s}</span>)}</div><a className="source-link" href={p.link} target="_blank" rel="noreferrer">Explore source code <ArrowUpRight size={15}/></a></div></article>)}</div></section>
+   <section className="about-section" id="about"><div className="container about-grid"><div className="about-stamp"><span>ABOUT<br/>THE<br/>BUILDER</span><b>A<span>.</span></b><small>EST. 2004 · INDIA</small></div><div><p className="eyebrow">02 — A LITTLE CONTEXT</p><h2>Not here to know<br/>everything. Here to<br/><em>figure things out.</em></h2><p className="about-lead">I'm Ayush, a Computer Science and Engineering student at ITER, SOA University.</p><p>I enjoy taking an idea, breaking it into smaller problems, and turning those pieces into something useful. My interests sit across full-stack development, AI / ML, and the fundamentals that make software reliable.</p><p>I'm early in the journey, so this space will keep evolving with every project, experiment, bug fixed, and lesson learned.</p><div className="values"><span><Check size={14}/> Learn by building</span><span><Check size={14}/> Understand the why</span><span><Check size={14}/> Improve every iteration</span></div></div></div></section>
+   <section className="section container" id="stack"><div className="section-title"><div><p className="eyebrow">03 — THE TOOLBOX</p><h2>My current<br/><em>building blocks.</em></h2></div><p>A working toolkit, not a list<br/>of things I've mastered.</p></div><div className="skills">{groups.map(g=><div className="skill-card" key={g.name}><div><g.icon size={17}/><span>{g.name}</span></div><section>{g.items.map(s=><span key={s}>{s}</span>)}</section></div>)}</div><p className="stack-note"><i className="live-dot"/> CURRENTLY LEARNING: BUILDING BETTER SYSTEMS, NOT JUST BETTER SCREENS.</p></section>
+   <section className="journey" id="journey"><div className="container journey-grid"><div><p className="eyebrow">04 — WHAT'S NEXT</p><h2>The journey<br/>is the <em>project.</em></h2><p>No inflated titles. Just a clear direction, consistent practice, and a commitment to getting better.</p><a href="https://github.com/ayushxdev00" target="_blank" rel="noreferrer">Follow the work on GitHub <ArrowUpRight size={15}/></a></div><div className="timeline">{[['NOW','Building full-stack products','Learning by shipping complete applications, from interface and data model to deployment.'],['ONGOING','Strengthening computer science','Deepening fundamentals in programming, data structures, algorithms, and software design.'],['NEXT','Exploring applied AI / ML','Turning curiosity about intelligent systems into small, useful experiments.']].map((x,i)=><div className="timeline-row" key={x[0]}><b>0{i+1}</b><div><small>{x[0]}</small><h3>{x[1]}</h3><p>{x[2]}</p></div></div>)}</div></div></section>
+   <section className="contact"><div className="container"><p className="eyebrow">05 — OPEN CHANNEL</p><div className="contact-grid"><h2>Good work<br/>starts with <em>a hello.</em></h2><div><p>Have a project idea, want to collaborate, or just enjoy talking about technology? I'd be glad to connect.</p><a className="contact-btn" href="https://github.com/ayushxdev00" target="_blank" rel="noreferrer">Find me on GitHub <ArrowUpRight size={16}/></a><p className="social"><a href="https://github.com/ayushxdev00" target="_blank" rel="noreferrer"><Github size={15}/> GitHub</a><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn <small>(add profile)</small></a></p></div></div></div></section>
+  </main><footer className="footer container"><a className="wordmark" href="#top"><b>a<span>.</span></b> AYUSH<span className="muted">.DEV</span></a><span>DESIGNED TO EVOLVE · BUILT WITH REACT</span><a href="#top">BACK TO TOP ↑</a><small>© 2026 AYUSH. ALL RIGHTS RESERVED.</small></footer>
+ </div>
 }
 export default App
