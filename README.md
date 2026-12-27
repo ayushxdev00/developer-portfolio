@@ -1,26 +1,30 @@
 # Ayush — Developer Portfolio
 
-A responsive personal portfolio built with React, TypeScript, Vite, and custom CSS.
+A personal developer portfolio focused on the work, thinking, and learning journey behind the code.
+
+## Built with
+React, TypeScript, Vite, custom responsive CSS, and Lucide icons.
+
+## Highlights
+- Interactive terminal panel with selectable commands
+- Project selector with case-study context
+- Developer introduction and academic context
+- Skill groups that distinguish a current toolkit from mastery claims
+- Learning roadmap and GitHub contact links
+- Responsive layout and reduced-motion support
 
 ## Run locally
-```bash
-npm install
-npm run dev
-```
+Install dependencies with npm install, then run npm run dev.
+For a production build, run npm run build.
 
-## Build
-```bash
-npm run build
-npm run preview
-```
+## Personalization checklist
+- Add a verified LinkedIn profile URL.
+- Add a public contact email if you want direct email contact.
+- Add project screenshots, demo URLs, and further case studies as projects mature.
+- Update the skills list as experience grows.
 
-## Personalize before launch
-- Replace the placeholder email address `hello@ayush.dev` with your preferred contact email.
-- Add your real LinkedIn profile URL.
-- Update the About copy, project descriptions, and skills as your experience grows.
-- Add real project screenshots when available.
+## Project links
+- Pocketwise: https://github.com/ayushxdev00/smart-expense-tracker
+- Portfolio source: https://github.com/ayushxdev00/developer-portfolio
 
-## Stack
-React · TypeScript · Vite · Lucide React · CSS
-
-Built as a responsive, dark editorial-style portfolio with custom layouts, mobile navigation, project cards, skills, and contact section.
+This portfolio avoids invented employment history, metrics, client work, or credentials. Add only details that can be verified.
